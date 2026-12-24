@@ -19,7 +19,9 @@ Este proyecto consiste en el diseño y la implementación de un sensor de aparca
 
 ## Código
 
-El código esta escrito en C++ en el Arduino IDE. La función setup() inicializa los pines de los LEDs, el buzzer y el sensor de ultrasonidos, y enciende la pantalla LCD con LiquidCrystal. En el loop(), se envía un pulso de 10 nanosegundos al pin TRIG del sensor, después se mide la duración del pulso de respuesta con el pin ECHO mediante pulseIn(), y se convierte a centímetros con la formula distancia = duracion / 59. La distancia calculada se muestra en el LCD y en la terminal en caso de que el LCD falle. En función de la distancia que se registre, se encenderán unas luces u otras, y el buzzer pitará cada vez mas rápido indicando que el coche se esta acercando al obstáculo.
+El código está escrito en C++ para Arduino IDE y utiliza la librería `LiquidCrystal`, incluida con el IDE. El sensor recibe un pulso de 10 microsegundos y la respuesta tiene un timeout de 30 milisegundos; si no se recibe eco, se indica en la pantalla y en el monitor serie, sin activar una falsa alerta de proximidad.
+
+Las alertas se actualizan sin pausas largas: a 40 cm o más se enciende el LED verde; entre 20 y 39 cm, el amarillo y pitidos cada 700 ms; entre 6 y 19 cm, el rojo y pitidos cada 250 ms; a 5 cm o menos, el rojo y un tono continuo. La distancia y el estado también se muestran en la pantalla LCD.
 
 ## Diagrama del proyecto
 <img width="1270" height="750" alt="image" src="https://github.com/user-attachments/assets/107e4aa0-893d-408b-b7cc-4bf8184ae80d" />
